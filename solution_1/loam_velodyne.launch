@@ -2,9 +2,10 @@
 
   <arg name="rviz" default="true" />
   <arg name="scanPeriod" default="0.1" />
+  <arg name="config" default="config_1.rviz" />
 
   <node pkg="loam_velodyne" type="multiScanRegistration" name="multiScanRegistration" output="screen">
-    <param name="lidar" value="HDL-32" /> <!-- options: VLP-16  HDL-32  HDL-64E -->
+    <param name="lidar" value="VLP-16" /> <!-- options: VLP-16  HDL-32  HDL-64E -->
     <param name="scanPeriod" value="$(arg scanPeriod)" />
     <remap from="/multi_scan_points" to="/velodyne_points" />
   </node>
@@ -21,7 +22,7 @@
   </node>
 
   <group if="$(arg rviz)">
-    <node launch-prefix="nice" pkg="rviz" type="rviz" name="rviz" args="-d $(dirname)/config_1.rviz" />
+    <node launch-prefix="nice" pkg="rviz" type="rviz" name="rviz" args="-d $(dirname)/$(arg config)" />
   </group>
 
   <!-- static_transform_publisher arguments: x y z yaw pitch roll frame_id child_frame_id -->
