@@ -63,7 +63,6 @@
   </include>
 
   <!-- static_transform_publisher arguments: x y z yaw pitch roll frame_id child_frame_id -->
-  <node pkg="tf2_ros" type="static_transform_publisher" name="velodyne_frame_publisher" args="0 0 0 0 0 0 velodyne velodyne_static"/> -->
-
+  <node pkg="tf2_ros" type="static_transform_publisher" name="velodyne_frame_publisher" args="0 0 0 0 0 0 velodyne velodyne_static"/>
 
 </launch>
