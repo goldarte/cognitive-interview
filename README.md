@@ -112,6 +112,12 @@ cd <src dir>/solution_1
 roslaunch vlp-16.launch pcap:=$HOME/lidar_data/trm.052/trm.052.011.pcap
 ```
 
+Запустим RViz для визуализации данных:
+
+```cmd
+rviz -d config_0.rviz
+```
+
 Получившееся облако точек выглядит опрятнее:
 
 ![Обрезанное облако точек](assets/test_task_2.gif)
