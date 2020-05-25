@@ -1,0 +1,25 @@
+<launch>
+    <arg name="pcap" default=""/>
+    <arg name="output" default="$(arg pcap).trajectory.tsv"/>
+    <arg name="read_once" default="false"/>
+    <arg name="rviz" default="false"/>
+    <arg name="config" default=""/>
+
+    <include file="$(find loam_path)/launch/loam_velodyne.launch">
+        <arg name="rviz" value="$(arg rviz)"/>
+        <arg name="config" value="$(arg config)"/>
+    </include>
+
+    <include file="$(find loam_path)/launch/vlp-16.launch">
+        <arg name="pcap" value="$(arg pcap)"/>
+        <arg name="read_once" value="$(arg read_once)"/>
+    </include>
+
+    <node name="loam_path_extractor" pkg="loam_path" type="extract" output="screen" required="true">
+        <param name="output" value="$(arg output)"/>
+    </node>
+
+    <!-- connect raw point data with laser odometry -->
+    <node pkg="tf2_ros" type="static_transform_publisher" name="velodyne_map_publisher" args="0 0 0 1.5707963 0 0 odom_rotated velodyne"/>
+
+</launch>

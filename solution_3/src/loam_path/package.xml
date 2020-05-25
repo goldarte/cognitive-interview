@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>loam_path</name>
+  <version>0.0.1</version>
+
+  <description>
+    Path extractor from .pcap file with loam_velodyne package
+  </description>
+
+  <maintainer email="goldartt@gmail.com">Arthur Golubtsov</maintainer>
+
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>loam_velodyne</depend>
+  <depend>velodyne_pointcloud</depend>
+
+  <export>
+  </export>
+</package>
