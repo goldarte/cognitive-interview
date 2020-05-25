@@ -8,8 +8,8 @@
 #include <iostream>
 #include <string>
 #include <pcl/filters/filter.h>
-
 #include "loam_velodyne/include/loam_velodyne/BasicLaserOdometry.h"
+#include "loam_velodyne/include/loam_velodyne/BasicScanRegistration.h"
 
 using namespace std;
 using namespace pcl::console;
