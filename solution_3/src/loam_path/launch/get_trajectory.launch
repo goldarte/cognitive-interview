@@ -1,7 +1,7 @@
 <launch>
     <arg name="pcap" default=""/>
     <arg name="output" default="$(arg pcap).trajectory.tsv"/>
-    <arg name="read_once" default="false"/>
+    <arg name="read_once" default="true"/>
     <arg name="rviz" default="false"/>
     <arg name="config" default=""/>
 
