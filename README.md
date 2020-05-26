@@ -208,3 +208,5 @@ roslaunch loam_path get_trajectory.launch pcap:=<path-to-file>
 ms_time\tx_gm\ty_gm\tz_gm\tyaw\tpitch\troll\n
 double\tdouble\tdouble\tdouble\tdouble\tdouble\tdouble\n
 ```
+
+Результаты обработанных тестовых данных лежат в директории [trajectories](assets/trajectories/).

@@ -77,11 +77,14 @@ void odometryCallback(const nav_msgs::Odometry::ConstPtr& msg)
 std::ostream& savePath(std::ostream& output, std::vector<std::vector<double>>& path)
 {
     output << "ms_time\tx_gm\ty_gm\tz_gm\tyaw\tpitch\troll\n";
-    for (int i = 0; i < path.size(); i++) {
-        if (path[i].size()){
+    for (int i = 0; i < path.size(); i++)
+    {
+        if (path[i].size())
+        {
             output << path[i][0];
         }
-        for (int j = 1; j < path[i].size(); j++) {
+        for (int j = 1; j < path[i].size(); j++)
+        {
             output << "\t" << path[i][j];
         }
         output << "\n";
@@ -99,7 +102,7 @@ int main(int argc, char **argv)
 
     ROS_INFO("Got output file name: %s", output.c_str());
 
-    tf2_ros::TransformListener tf_Listener(tf_buffer);
+    tf2_ros::TransformListener tf_listener(tf_buffer);
 
     ros::Subscriber sub = nh.subscribe("/laser_odom_to_init", 1000, odometryCallback);
 
@@ -109,21 +112,23 @@ int main(int argc, char **argv)
 
     ROS_INFO("Wait for the first odom message...");
 
-    while ( ros::ok() && !got_first_message ) {
+    while ( ros::ok() && !got_first_message )
+    {
         ros::spinOnce();
         loop_rate.sleep();
     }
 
     ROS_INFO("Got first odom message...");
 
-    while ( ros::ok() && (ros::Time::now().toSec() - timestamp.toSec()) < timeout) {
+    while ( ros::ok() && (ros::Time::now().toSec() - timestamp.toSec()) < timeout)
+    {
         ros::spinOnce();
         loop_rate.sleep();
     }
 
-    std::ofstream outFile(output);
-    savePath(outFile, data);
-    if (!outFile)
+    std::ofstream out_file(output);
+    savePath(out_file, data);
+    if (!out_file)
         std::cerr << "Encountered an error while writing result" << std::endl;
     else
         std::cout << "Path saved to " << output << std::endl;
